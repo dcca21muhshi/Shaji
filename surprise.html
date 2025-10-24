@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise for Shaju 💌</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #fff5f8, #ffeaf3);
+      font-family: "Poppins", sans-serif;
+      color: #4a3b3b;
+      text-align: center;
+      overflow: auto;
+    }
+
+    h1 {
+      font-family: "Dancing Script", cursive;
+      font-size: 3em;
+      color: #ff8cb8;
+      margin-top: 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Envelope cover */
+    .envelope-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffb3d9, #ffd6e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 5;
+      transition: opacity 1s ease;
+    }
+
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      background: #fff;
+      border: 2px solid #ffc8dc;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(255, 182, 193, 0.5);
+      overflow: auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    /* Envelope top flap */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #ff9acb;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: transform 1s ease;
+    }
+
+    /* Heart seal */
+    .heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2em;
+      color: #ff4b81;
+      transition: transform 0.3s ease;
+    }
+
+    /* PDF container */
+    .pdf-container {
+      width: 90%;
+      height: 90vh;
+      margin: 50px auto;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(255, 182, 193, 0.3);
+      overflow: hidden;
+      background: white;
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+      z-index: 1;
+      position: relative;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Home link */
+    .home-link {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff9acb, #ffd6e0);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+      margin-bottom: 30px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .home-link:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ffb3d9, #ffcce7);
+    }
+
+    /* Floating hearts for decor */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .float-heart {
+      position: absolute;
+      font-size: 2em;
+      animation: float 6s linear infinite;
+      opacity: 0.4;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); opacity: 0.3; }
+      to { transform: translateY(-10vh) rotate(360deg); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💌 A Little Surprise for You 💌</h1>
+
+  <!-- PDF content -->
+  <div class="pdf-container" id="pdfBox">
+    <iframe src="tt.pdf"></iframe>
+  </div>
+
+  <a href="index.html#surprise" class="home-link">🏠 Back to Home</a>
+
+  <!-- Envelope Cover -->
+  <div class="envelope-container" id="envelopeCover">
+    <div class="envelope" onclick="openEnvelope()">
+      <div class="flap" id="flap"></div>
+      <div class="heart">💖</div>
+    </div>
+    <p style="color:white; font-family:'Dancing Script',cursive; font-size:1.8em; margin-top:30px;">Tap to open your surprise 🎀</p>
+  </div>
+
+  <!-- Floating hearts background -->
+  <div class="floating-hearts">
+    <div class="float-heart" style="left: 10%; animation-delay: 0s;">💗</div>
+    <div class="float-heart" style="left: 35%; animation-delay: 2s;">💞</div>
+    <div class="float-heart" style="left: 60%; animation-delay: 4s;">💖</div>
+    <div class="float-heart" style="left: 80%; animation-delay: 1s;">💘</div>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      const flap = document.getElementById('flap');
+      const cover = document.getElementById('envelopeCover');
+      const pdfBox = document.getElementById('pdfBox');
+
+      // Animate the flap open
+      flap.style.transform = 'rotateX(180deg)';
+      flap.style.transition = 'transform 1.2s ease';
+
+      // After flap opens, fade out envelope and show PDF
+      setTimeout(() => {
+        cover.style.opacity = '0';
+        setTimeout(() => {
+          cover.style.display = 'none';
+          pdfBox.style.display = 'block';
+          setTimeout(() => pdfBox.style.opacity = '1', 100);
+        }, 1000);
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
